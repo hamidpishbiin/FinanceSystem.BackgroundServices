@@ -1,3 +1,4 @@
+using FinanceSystem.BackgroundServices.Outbox;
 using FinanceSystem.BackgroundServices.Workers;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -19,6 +20,8 @@ public static class BackgroundServicesExtensions
 
             return NpgsqlDataSource.Create(cs.DefaultConnection);
         });
+
+        services.AddSingleton<OutboxRepository>();
     }
 
     public static void AddHostedServices(this IServiceCollection services)
@@ -34,6 +37,10 @@ public static class BackgroundServicesExtensions
             .Validate(o => o.BatchSize > 0, "BatchSize should be greater than 0")
             .Validate(o => o.LockDurationInMinutes > 0, "LockDurationInMinutes should be greater than 0")
             .Validate(o => o.PeriodicTimerInSeconds > 0, "PeriodicTimerInSeconds should be greater than 0")
+            .Validate(o => o.MaxRetryCount > 0, "MaxRetryCount should be greater than 0")
+            .Validate(o => o.RetryBaseDelayInSeconds > 0, "RetryBaseDelayInSeconds should be greater than 0")
+            .Validate(o => o.RetryMaxDelayInSeconds > 0, "RetryMaxDelayInSeconds should be greater than 0")
+            .Validate(o => o.RetryMaxDelayInSeconds >= o.RetryBaseDelayInSeconds, "RetryMaxDelayInSeconds should be greater than RetryBaseDelayInSeconds")
             .ValidateOnStart();
 
         services.AddOptions<ConnectionStrings>()

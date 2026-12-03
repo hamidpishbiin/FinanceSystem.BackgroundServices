@@ -19,9 +19,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\shared\Shared.Core\Shared.Core.csproj" />
-      <ProjectReference Include="..\..\Shared\Shared.MassTransit\Shared.MassTransit.csproj" />
-      <ProjectReference Include="..\..\shared\Shared.Serilog\Shared.Serilog.csproj" />
+      <ProjectReference Include="..\..\FinanceSystem\code\Shared\Shared.Core\Shared.Core.csproj" />
+      <ProjectReference Include="..\..\FinanceSystem\code\Shared\Shared.MassTransit\Shared.MassTransit.csproj" />
+      <ProjectReference Include="..\..\FinanceSystem\code\Shared\Shared.Serilog\Shared.Serilog.csproj" />
     </ItemGroup>
 
     <ItemGroup>

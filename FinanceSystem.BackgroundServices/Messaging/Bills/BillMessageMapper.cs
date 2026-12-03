@@ -1,4 +1,5 @@
 using System.Text.Json;
+using FinanceSystem.BackgroundServices.Exceptions;
 using FinanceSystem.BackgroundServices.Outbox;
 
 namespace FinanceSystem.BackgroundServices.Messaging.Bills;
@@ -16,7 +17,7 @@ public static class BillMessageMapper
 
         if (body?.BillId is not { } billId)
         {
-            throw new InvalidOperationException($"Event {message.EventId} ({message.EventType}) has no BillId in its body.");
+            throw new PermanentDispatchException($"Event {message.EventId} ({message.EventType}) has no BillId in its body.");
         }
 
         return billId;
