@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Dapper" Version="2.1.100" />
+      <PackageReference Include="DotNetEnv" Version="3.2.0" />
+      <PackageReference Include="Npgsql" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="logs\" />
+      <Folder Include="Messaging\Bills\" />
+      <Folder Include="Messaging\Payments\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\shared\Shared.Core\Shared.Core.csproj" />
+      <ProjectReference Include="..\..\Shared\Shared.MassTransit\Shared.MassTransit.csproj" />
+      <ProjectReference Include="..\..\shared\Shared.Serilog\Shared.Serilog.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="logs\file20261118.log" />
+    </ItemGroup>
+
+</Project>
